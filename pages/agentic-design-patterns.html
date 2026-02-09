@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic AI Design Patterns - AI &amp; GenAI Knowledge Base</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="../index.html" class="nav-brand">
+      <span class="brand-icon">&#129302;</span> AI &amp; GenAI Knowledge Base
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">Foundations</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html"><span class="nav-icon">&#127968;</span> Home &amp; Overview</a></li>
+      <li><a href="transformers.html"><span class="nav-icon">&#9881;</span> Transformer Model</a></li>
+      <li><a href="foundation-models.html"><span class="nav-icon">&#127959;</span> Foundation Models</a></li>
+      <li><a href="llm.html"><span class="nav-icon">&#128172;</span> Large Language Models</a></li>
+      <li><a href="generative-ai.html"><span class="nav-icon">&#127912;</span> Generative AI</a></li>
+    </ul>
+    <div class="sidebar-section">Agentic AI</div>
+    <ul class="sidebar-nav">
+      <li><a href="agentic-ai.html"><span class="nav-icon">&#129302;</span> Agentic AI</a></li>
+      <li><a href="agentic-workflows.html"><span class="nav-icon">&#128260;</span> Agentic Workflows</a></li>
+      <li><a href="agentic-design-patterns.html"><span class="nav-icon">&#128208;</span> Design Patterns</a></li>
+    </ul>
+    <div class="sidebar-section">Practice</div>
+    <ul class="sidebar-nav">
+      <li><a href="ai-sdlc.html"><span class="nav-icon">&#128187;</span> AI-Enabled SDLC</a></li>
+      <li><a href="prompt-engineering.html"><span class="nav-icon">&#128221;</span> Prompt Engineering</a></li>
+      <li><a href="tools-frameworks.html"><span class="nav-icon">&#128295;</span> Tools &amp; Frameworks</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span>/</span> <span>Agentic AI Design Patterns</span>
+      </div>
+
+      <div class="page-header">
+        <h1>Agentic AI Design Patterns</h1>
+        <p class="subtitle">Proven patterns for building reliable, effective AI agent systems &mdash; as described by Andrew Ng and the broader AI engineering community.</p>
+      </div>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>Andrew Ng has identified four foundational design patterns that underpin effective AI agent systems. These patterns can be combined and layered to create increasingly sophisticated agentic applications. Understanding these patterns is essential for anyone building AI agent systems.</p>
+      </section>
+
+      <section id="reflection">
+        <h2>Pattern 1: Reflection</h2>
+        <p>The agent reviews and critiques its own output, then iteratively improves it. This simple but powerful pattern significantly improves quality without any external tools.</p>
+
+        <div class="diagram">
+<pre>
+  +-----------+      Generate       +-----------+
+  |           | ------------------> |           |
+  | Generator |                     |  Output   |
+  |           | <------------------ |           |
+  +-----------+      Critique       +-----------+
+                     &amp; Revise            |
+                                    (after N iterations
+                                     or quality gate)
+                                         |
+                                         v
+                                   Final Output
+</pre>
+          <p class="diagram-caption">Figure: Reflection pattern</p>
+        </div>
+
+        <h3>How It Works</h3>
+        <ol>
+          <li>The LLM generates an initial output</li>
+          <li>The same (or different) LLM evaluates the output against criteria</li>
+          <li>The LLM generates an improved version based on the critique</li>
+          <li>Repeat until quality is satisfactory or max iterations reached</li>
+        </ol>
+
+        <h3>Implementation Approaches</h3>
+        <ul>
+          <li><strong>Self-reflection</strong> &mdash; Same LLM generates and critiques ("Review your code for bugs and edge cases")</li>
+          <li><strong>Separate critic</strong> &mdash; A different LLM or prompt acts as the evaluator</li>
+          <li><strong>Rubric-based</strong> &mdash; Provide explicit scoring criteria for the evaluation</li>
+          <li><strong>Test-driven</strong> &mdash; Use automated tests as the evaluation mechanism</li>
+        </ul>
+
+        <div class="info-box">
+          <h4>Example Use Cases</h4>
+          <p>Code review and improvement, writing refinement, bug detection, accuracy checking, and response quality improvement.</p>
+        </div>
+      </section>
+
+      <section id="tool-use">
+        <h2>Pattern 2: Tool Use</h2>
+        <p>The agent extends its capabilities by calling external tools &mdash; APIs, code interpreters, search engines, databases, file systems, and more. Tool use bridges the gap between what the LLM knows and what it can do.</p>
+
+        <h3>Common Tool Categories</h3>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Tools</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Information Retrieval</strong></td>
+                <td>Web search, vector DB, knowledge base</td>
+                <td>Access external knowledge</td>
+              </tr>
+              <tr>
+                <td><strong>Code Execution</strong></td>
+                <td>Python interpreter, shell, sandboxes</td>
+                <td>Run and test code</td>
+              </tr>
+              <tr>
+                <td><strong>File Operations</strong></td>
+                <td>Read, write, edit, glob, grep</td>
+                <td>Interact with the filesystem</td>
+              </tr>
+              <tr>
+                <td><strong>APIs</strong></td>
+                <td>REST, GraphQL, SDKs</td>
+                <td>Integrate with external services</td>
+              </tr>
+              <tr>
+                <td><strong>Computation</strong></td>
+                <td>Calculator, data analysis, plotting</td>
+                <td>Precise math and visualization</td>
+              </tr>
+              <tr>
+                <td><strong>Communication</strong></td>
+                <td>Email, Slack, notifications</td>
+                <td>Interact with humans</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Function Calling Protocol</h3>
+        <p>Modern LLMs support structured tool use through function calling:</p>
+        <ol>
+          <li>Define tools with name, description, and parameter schema (JSON Schema)</li>
+          <li>LLM decides when to call a tool and generates structured arguments</li>
+          <li>The system executes the tool call and returns the result</li>
+          <li>LLM incorporates the result into its reasoning</li>
+        </ol>
+      </section>
+
+      <section id="planning">
+        <h2>Pattern 3: Planning</h2>
+        <p>The agent breaks complex tasks into a sequence of smaller, manageable steps before executing them. Planning enables agents to tackle tasks that require multi-step reasoning and coordination.</p>
+
+        <h3>Planning Approaches</h3>
+
+        <h4>ReAct (Reasoning + Acting)</h4>
+        <p>The agent interleaves reasoning (thinking) with acting (tool use) in a loop: Thought &rarr; Action &rarr; Observation &rarr; Thought &rarr; ...</p>
+
+        <h4>Plan-then-Execute</h4>
+        <p>Create a complete plan upfront, then execute each step. The plan can be revised if unexpected results occur.</p>
+
+        <h4>Tree of Thoughts</h4>
+        <p>Explore multiple reasoning paths simultaneously, evaluating each branch before selecting the best approach.</p>
+
+        <div class="diagram">
+<pre>
+  Task: "Fix the failing test in auth module"
+
+  Plan:
+  +--[1. Read test file to understand the failure]---------+
+  |                                                        |
+  +--[2. Read the source code being tested]----------------+
+  |                                                        |
+  +--[3. Identify the root cause]-------------------------+
+  |                                                        |
+  +--[4. Implement the fix]-------------------------------+
+  |                                                        |
+  +--[5. Run the test to verify]--------------------------+
+  |                                                        |
+  +--[6. Run full test suite for regressions]-------------+
+</pre>
+          <p class="diagram-caption">Figure: Plan-then-Execute example</p>
+        </div>
+      </section>
+
+      <section id="multi-agent">
+        <h2>Pattern 4: Multi-Agent Collaboration</h2>
+        <p>Multiple specialized agents work together, each with a defined role, set of tools, and area of expertise. They communicate through messages, shared state, or an orchestrator.</p>
+
+        <h3>Collaboration Models</h3>
+
+        <h4>Hierarchical (Orchestrator + Workers)</h4>
+        <p>A lead agent delegates subtasks to specialized worker agents and synthesizes their outputs.</p>
+
+        <h4>Peer-to-Peer (Debate / Discussion)</h4>
+        <p>Agents with different perspectives discuss and debate to reach a better solution.</p>
+
+        <h4>Sequential (Pipeline)</h4>
+        <p>Each agent handles a specific stage and passes its output to the next agent in the pipeline.</p>
+
+        <h4>Competitive (Adversarial)</h4>
+        <p>One agent generates while another critiques or tries to find flaws, driving quality improvement.</p>
+
+        <div class="diagram">
+<pre>
+  Hierarchical Model:
+                   +----------------+
+                   |  Orchestrator  |
+                   |    Agent       |
+                   +-------+--------+
+                           |
+             +-------------+-------------+
+             |             |             |
+             v             v             v
+      +-----------+  +-----------+  +-----------+
+      |  Coder    |  |  Tester   |  |  Reviewer |
+      |  Agent    |  |  Agent    |  |  Agent    |
+      +-----------+  +-----------+  +-----------+
+</pre>
+          <p class="diagram-caption">Figure: Hierarchical multi-agent collaboration</p>
+        </div>
+
+        <div class="info-box">
+          <h4>When to Use Multi-Agent</h4>
+          <p>Multi-agent systems add complexity. Use them when: (1) the task naturally decomposes into distinct roles, (2) different subtasks need different tools or contexts, (3) you want to enforce separation of concerns, or (4) adversarial review improves output quality.</p>
+        </div>
+      </section>
+
+      <section id="combining">
+        <h2>Combining Patterns</h2>
+        <p>The real power emerges when patterns are combined. A production agent system might use:</p>
+        <ul>
+          <li><strong>Planning</strong> to decompose a complex task</li>
+          <li><strong>Tool use</strong> at each step to interact with the environment</li>
+          <li><strong>Reflection</strong> to verify and improve outputs</li>
+          <li><strong>Multi-agent</strong> collaboration for different roles (coder, reviewer, tester)</li>
+        </ul>
+
+        <div class="diagram">
+<pre>
+  User Task
+      |
+      v
+  [PLANNING] Break into subtasks
+      |
+      v
+  [MULTI-AGENT] Assign to specialists
+      |
+      +---> Coder Agent [TOOL USE: editor, terminal]
+      |         |
+      |         v
+      |     [REFLECTION] Self-review code
+      |         |
+      +---> Tester Agent [TOOL USE: test runner]
+      |         |
+      |         v
+      |     [REFLECTION] Analyze failures
+      |         |
+      +---> Reviewer Agent [REFLECTION on full output]
+      |
+      v
+  Final Result
+</pre>
+          <p class="diagram-caption">Figure: All four patterns combined in a software development agent</p>
+        </div>
+      </section>
+
+      <section id="best-practices">
+        <h2>Best Practices</h2>
+        <ul>
+          <li><strong>Start simple</strong> &mdash; Begin with a single pattern and add complexity only as needed</li>
+          <li><strong>Use structured outputs</strong> &mdash; Have agents produce JSON or structured data for reliable parsing</li>
+          <li><strong>Set clear boundaries</strong> &mdash; Define what each agent can and cannot do</li>
+          <li><strong>Implement guardrails</strong> &mdash; Add safety checks, rate limits, and approval gates</li>
+          <li><strong>Make it observable</strong> &mdash; Log every decision, tool call, and intermediate result</li>
+          <li><strong>Test the patterns</strong> &mdash; Build evaluation harnesses to measure agent quality over time</li>
+          <li><strong>Design for failure</strong> &mdash; Assume any step can fail and plan recovery strategies</li>
+        </ul>
+      </section>
+
+      <footer class="page-footer">
+        <a href="agentic-workflows.html">&larr; Agentic Workflows</a>
+        <a href="ai-sdlc.html">AI-Enabled SDLC &rarr;</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

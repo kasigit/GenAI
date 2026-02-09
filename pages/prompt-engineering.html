@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prompt Engineering - AI &amp; GenAI Knowledge Base</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="../index.html" class="nav-brand">
+      <span class="brand-icon">&#129302;</span> AI &amp; GenAI Knowledge Base
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">Foundations</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html"><span class="nav-icon">&#127968;</span> Home &amp; Overview</a></li>
+      <li><a href="transformers.html"><span class="nav-icon">&#9881;</span> Transformer Model</a></li>
+      <li><a href="foundation-models.html"><span class="nav-icon">&#127959;</span> Foundation Models</a></li>
+      <li><a href="llm.html"><span class="nav-icon">&#128172;</span> Large Language Models</a></li>
+      <li><a href="generative-ai.html"><span class="nav-icon">&#127912;</span> Generative AI</a></li>
+    </ul>
+    <div class="sidebar-section">Agentic AI</div>
+    <ul class="sidebar-nav">
+      <li><a href="agentic-ai.html"><span class="nav-icon">&#129302;</span> Agentic AI</a></li>
+      <li><a href="agentic-workflows.html"><span class="nav-icon">&#128260;</span> Agentic Workflows</a></li>
+      <li><a href="agentic-design-patterns.html"><span class="nav-icon">&#128208;</span> Design Patterns</a></li>
+    </ul>
+    <div class="sidebar-section">Practice</div>
+    <ul class="sidebar-nav">
+      <li><a href="ai-sdlc.html"><span class="nav-icon">&#128187;</span> AI-Enabled SDLC</a></li>
+      <li><a href="prompt-engineering.html"><span class="nav-icon">&#128221;</span> Prompt Engineering</a></li>
+      <li><a href="tools-frameworks.html"><span class="nav-icon">&#128295;</span> Tools &amp; Frameworks</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span>/</span> <span>Prompt Engineering</span>
+      </div>
+
+      <div class="page-header">
+        <h1>Prompt Engineering</h1>
+        <p class="subtitle">The art and science of crafting effective prompts to get the best possible outputs from large language models.</p>
+      </div>
+
+      <section id="overview">
+        <h2>What is Prompt Engineering?</h2>
+        <p>Prompt engineering is the practice of designing and refining inputs (prompts) to large language models to elicit desired outputs. Since LLMs are highly sensitive to how questions and instructions are framed, prompt engineering is a critical skill for getting reliable, high-quality results from AI systems.</p>
+
+        <div class="info-box">
+          <h4>Why It Matters</h4>
+          <p>The same LLM can produce dramatically different outputs depending on how you prompt it. Good prompt engineering can be the difference between a vague, unhelpful response and a precise, actionable one &mdash; without any model retraining.</p>
+        </div>
+      </section>
+
+      <section id="fundamentals">
+        <h2>Fundamentals</h2>
+
+        <h3>Anatomy of a Good Prompt</h3>
+        <ul>
+          <li><strong>Role / Persona</strong> &mdash; Who should the AI act as? ("You are a senior security engineer...")</li>
+          <li><strong>Context</strong> &mdash; Background information the model needs</li>
+          <li><strong>Task / Instruction</strong> &mdash; What you want the model to do, stated clearly and specifically</li>
+          <li><strong>Format</strong> &mdash; How the output should be structured (JSON, bullet points, table, etc.)</li>
+          <li><strong>Constraints</strong> &mdash; Limitations, rules, or things to avoid</li>
+          <li><strong>Examples</strong> &mdash; Demonstrations of desired input-output pairs</li>
+        </ul>
+
+        <h3>Key Principles</h3>
+        <ol>
+          <li><strong>Be specific</strong> &mdash; Vague prompts produce vague responses. State exactly what you want.</li>
+          <li><strong>Provide context</strong> &mdash; The more relevant context, the better the output.</li>
+          <li><strong>Use structured formats</strong> &mdash; Request specific output formats for consistent results.</li>
+          <li><strong>Iterate</strong> &mdash; Prompt engineering is iterative. Refine based on outputs.</li>
+          <li><strong>Break complex tasks down</strong> &mdash; Split large tasks into smaller, focused prompts.</li>
+        </ol>
+      </section>
+
+      <section id="techniques">
+        <h2>Prompting Techniques</h2>
+
+        <h3>Zero-Shot Prompting</h3>
+        <p>Directly ask the model to perform a task without providing any examples. Works well for simple, well-defined tasks.</p>
+        <pre><code>Classify the following review as positive, negative, or neutral:
+"The product works well but the shipping was slow."
+
+Classification:</code></pre>
+
+        <h3>Few-Shot Prompting</h3>
+        <p>Provide a few examples of the desired input-output pattern before the actual task. Helps the model understand the expected format and behavior.</p>
+        <pre><code>Classify the following reviews:
+
+Review: "Absolutely love it!" → Positive
+Review: "Terrible quality, broke after one day." → Negative
+Review: "It's okay, nothing special." → Neutral
+
+Review: "Great features but overpriced." →</code></pre>
+
+        <h3>Chain-of-Thought (CoT)</h3>
+        <p>Ask the model to think step-by-step before giving a final answer. Dramatically improves performance on reasoning and math tasks.</p>
+        <pre><code>Q: If a store has 45 apples and sells 3/5 of them,
+then receives a shipment of 20 more, how many apples
+does the store have?
+
+Let's think step by step:</code></pre>
+
+        <h3>System Prompts</h3>
+        <p>Set the overall behavior, persona, and constraints for the AI at the beginning of a conversation. System prompts persist across turns and shape all subsequent responses.</p>
+        <pre><code>System: You are a senior Python developer. When writing code:
+- Use type hints for all function parameters and return values
+- Follow PEP 8 style guidelines
+- Include docstrings for all public functions
+- Prefer list comprehensions over map/filter when readable</code></pre>
+
+        <h3>Structured Output Prompting</h3>
+        <p>Request output in a specific format (JSON, XML, Markdown, etc.) for reliable parsing by downstream systems.</p>
+        <pre><code>Analyze the following text and return a JSON object with:
+{
+  "sentiment": "positive|negative|neutral",
+  "confidence": 0.0-1.0,
+  "key_topics": ["topic1", "topic2"],
+  "summary": "one-sentence summary"
+}</code></pre>
+
+        <h3>Role Prompting</h3>
+        <p>Assign a specific role or persona to the model to leverage specialized knowledge and behavior patterns.</p>
+        <pre><code>You are a database performance expert. Review the
+following SQL query and suggest optimizations. Explain
+the performance impact of each suggestion.</code></pre>
+      </section>
+
+      <section id="advanced">
+        <h2>Advanced Techniques</h2>
+
+        <h3>Tree of Thoughts (ToT)</h3>
+        <p>Explore multiple reasoning paths in parallel, evaluate each, and select the best approach. Useful for complex problems with multiple possible solution strategies.</p>
+
+        <h3>ReAct Prompting</h3>
+        <p>Combine reasoning (Thought) with acting (Action) and observing (Observation) in an interleaved manner. The foundation of most agent systems.</p>
+        <pre><code>Thought: I need to find the user's account info.
+Action: search_database(user_id="12345")
+Observation: Found user: name="Jane", plan="Premium"
+Thought: Now I can answer the user's question about their plan.
+Answer: You're on the Premium plan, Jane.</code></pre>
+
+        <h3>Self-Consistency</h3>
+        <p>Generate multiple responses using higher temperature, then select the most common answer. Improves accuracy on reasoning tasks by majority voting.</p>
+
+        <h3>Meta-Prompting</h3>
+        <p>Use an LLM to generate or optimize prompts. Ask the model to improve a given prompt for clarity, specificity, and effectiveness.</p>
+
+        <h3>Prompt Chaining</h3>
+        <p>Break a complex task into a sequence of simpler prompts, where each prompt's output feeds into the next. Each step can be validated independently.</p>
+
+        <div class="flow-steps">
+          <div class="flow-step">Extract Key Facts</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Generate Outline</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Write Sections</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Review &amp; Edit</div>
+        </div>
+      </section>
+
+      <section id="anti-patterns">
+        <h2>Common Anti-Patterns</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Anti-Pattern</th>
+                <th>Problem</th>
+                <th>Better Approach</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Vague instructions</td>
+                <td>"Make it better" gives no direction</td>
+                <td>Specify exactly what to improve and how</td>
+              </tr>
+              <tr>
+                <td>Information overload</td>
+                <td>Too much irrelevant context confuses the model</td>
+                <td>Include only relevant context</td>
+              </tr>
+              <tr>
+                <td>Negative framing</td>
+                <td>"Don't use X" is less effective</td>
+                <td>State what you DO want, not what you don't</td>
+              </tr>
+              <tr>
+                <td>Ambiguous scope</td>
+                <td>Unclear how much detail is expected</td>
+                <td>Specify length, format, and depth</td>
+              </tr>
+              <tr>
+                <td>No examples</td>
+                <td>Model guesses at desired format</td>
+                <td>Provide 1-3 examples of expected output</td>
+              </tr>
+              <tr>
+                <td>One massive prompt</td>
+                <td>Complex tasks fail in a single prompt</td>
+                <td>Chain smaller, focused prompts</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="evaluation">
+        <h2>Evaluating Prompts</h2>
+        <ul>
+          <li><strong>Build a test set</strong> &mdash; Create a set of inputs with expected outputs</li>
+          <li><strong>Measure consistency</strong> &mdash; Run the same prompt multiple times and check variance</li>
+          <li><strong>A/B test</strong> &mdash; Compare prompt variants against each other</li>
+          <li><strong>Use LLM-as-judge</strong> &mdash; Have another LLM evaluate output quality against criteria</li>
+          <li><strong>Track metrics</strong> &mdash; Measure accuracy, relevance, format compliance, and user satisfaction</li>
+        </ul>
+      </section>
+
+      <footer class="page-footer">
+        <a href="ai-sdlc.html">&larr; AI-Enabled SDLC</a>
+        <a href="tools-frameworks.html">Tools &amp; Frameworks &rarr;</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

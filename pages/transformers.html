@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Transformer Model - AI &amp; GenAI Knowledge Base</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="../index.html" class="nav-brand">
+      <span class="brand-icon">&#129302;</span> AI &amp; GenAI Knowledge Base
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">Foundations</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html"><span class="nav-icon">&#127968;</span> Home &amp; Overview</a></li>
+      <li><a href="transformers.html"><span class="nav-icon">&#9881;</span> Transformer Model</a></li>
+      <li><a href="foundation-models.html"><span class="nav-icon">&#127959;</span> Foundation Models</a></li>
+      <li><a href="llm.html"><span class="nav-icon">&#128172;</span> Large Language Models</a></li>
+      <li><a href="generative-ai.html"><span class="nav-icon">&#127912;</span> Generative AI</a></li>
+    </ul>
+    <div class="sidebar-section">Agentic AI</div>
+    <ul class="sidebar-nav">
+      <li><a href="agentic-ai.html"><span class="nav-icon">&#129302;</span> Agentic AI</a></li>
+      <li><a href="agentic-workflows.html"><span class="nav-icon">&#128260;</span> Agentic Workflows</a></li>
+      <li><a href="agentic-design-patterns.html"><span class="nav-icon">&#128208;</span> Design Patterns</a></li>
+    </ul>
+    <div class="sidebar-section">Practice</div>
+    <ul class="sidebar-nav">
+      <li><a href="ai-sdlc.html"><span class="nav-icon">&#128187;</span> AI-Enabled SDLC</a></li>
+      <li><a href="prompt-engineering.html"><span class="nav-icon">&#128221;</span> Prompt Engineering</a></li>
+      <li><a href="tools-frameworks.html"><span class="nav-icon">&#128295;</span> Tools &amp; Frameworks</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span>/</span> <span>Transformer Model</span>
+      </div>
+
+      <div class="page-header">
+        <h1>The Transformer Model</h1>
+        <p class="subtitle">The architecture behind virtually all modern language models, introduced in the 2017 paper "Attention Is All You Need."</p>
+      </div>
+
+      <section id="overview">
+        <h2>Overview</h2>
+        <p>The Transformer is a deep learning architecture that relies entirely on <strong>self-attention mechanisms</strong> to process sequential data. Unlike its predecessors (RNNs and LSTMs), the Transformer processes all positions in a sequence in parallel, making it dramatically faster to train and more effective at capturing long-range dependencies.</p>
+
+        <div class="info-box">
+          <h4>Why Transformers Matter</h4>
+          <p>Every major language model today &mdash; GPT-4, Claude, Gemini, LLaMA, Mistral &mdash; is built on the transformer architecture. Understanding transformers is fundamental to understanding modern AI.</p>
+        </div>
+      </section>
+
+      <section id="architecture">
+        <h2>Architecture</h2>
+        <p>The original transformer has an <strong>encoder-decoder</strong> structure. The encoder processes the input sequence, and the decoder generates the output sequence.</p>
+
+        <div class="diagram">
+<pre>
+  Input Tokens                          Output Tokens
+       |                                      |
+  +---------+                           +-----------+
+  |  Input  |                           |  Output   |
+  |Embedding|                           | Embedding |
+  |  + Pos  |                           |  + Pos    |
+  |Encoding |                           | Encoding  |
+  +---------+                           +-----------+
+       |                                      |
+       v                                      v
+ +============+                        +============+
+ ||  Multi-  ||                        || Masked   ||
+ ||  Head    ||                        || Multi-   ||
+ ||Attention ||                        || Head     ||
+ ||          ||                        || Attention||
+ +============+                        +============+
+       |                                      |
+   Add &amp; Norm                            Add &amp; Norm
+       |                                      |
+ +============+                        +============+
+ || Feed-    ||                        || Cross-   ||
+ || Forward  ||                        || Attention||
+ || Network  ||                        || (Enc-Dec)||
+ +============+                        +============+
+       |                                      |
+   Add &amp; Norm                            Add &amp; Norm
+       |                                      |
+       |              Encoder                  |
+       |              Output --------->  +============+
+       |                                 || Feed-    ||
+   (Nx layers)                           || Forward  ||
+                                         || Network  ||
+                                         +============+
+                                              |
+                                          Add &amp; Norm
+                                              |
+                                          (Nx layers)
+                                              |
+                                         +---------+
+                                         |  Linear |
+                                         | +Softmax|
+                                         +---------+
+                                              |
+                                         Output Probs
+</pre>
+          <p class="diagram-caption">Figure: Transformer encoder-decoder architecture (simplified)</p>
+        </div>
+
+        <h3>Key Components</h3>
+
+        <h4>1. Self-Attention (Scaled Dot-Product Attention)</h4>
+        <p>The core mechanism that allows each token to "attend to" every other token in the sequence. For each token, the model computes:</p>
+        <ul>
+          <li><strong>Query (Q)</strong> &mdash; What am I looking for?</li>
+          <li><strong>Key (K)</strong> &mdash; What do I contain?</li>
+          <li><strong>Value (V)</strong> &mdash; What information do I provide?</li>
+        </ul>
+        <p>Attention scores are computed as:</p>
+        <pre><code>Attention(Q, K, V) = softmax(Q * K^T / sqrt(d_k)) * V</code></pre>
+        <p>Where <code>d_k</code> is the dimension of the key vectors (scaling prevents the dot products from growing too large).</p>
+
+        <h4>2. Multi-Head Attention</h4>
+        <p>Instead of a single attention function, the model runs multiple attention "heads" in parallel, each learning different types of relationships (e.g., syntactic, semantic, positional). The outputs are concatenated and linearly projected.</p>
+
+        <h4>3. Positional Encoding</h4>
+        <p>Since transformers process all tokens in parallel (no inherent notion of order), positional encodings are added to input embeddings to provide sequence order information. The original paper used sinusoidal functions; modern models often use learned positional embeddings or techniques like RoPE (Rotary Position Embedding).</p>
+
+        <h4>4. Feed-Forward Network</h4>
+        <p>Each attention layer is followed by a position-wise feed-forward network (two linear transformations with a ReLU/GELU activation in between). This allows the model to apply non-linear transformations to each position independently.</p>
+
+        <h4>5. Layer Normalization &amp; Residual Connections</h4>
+        <p>Each sub-layer has a residual connection (skip connection) followed by layer normalization, which stabilizes training and allows very deep networks.</p>
+      </section>
+
+      <section id="variants">
+        <h2>Transformer Variants</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Variant</th>
+                <th>Structure</th>
+                <th>Use Case</th>
+                <th>Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Encoder-only</strong></td>
+                <td>Only the encoder stack</td>
+                <td>Understanding / classification</td>
+                <td>BERT, RoBERTa</td>
+              </tr>
+              <tr>
+                <td><strong>Decoder-only</strong></td>
+                <td>Only the decoder stack (causal)</td>
+                <td>Text generation</td>
+                <td>GPT-4, Claude, LLaMA</td>
+              </tr>
+              <tr>
+                <td><strong>Encoder-Decoder</strong></td>
+                <td>Full original architecture</td>
+                <td>Translation, summarization</td>
+                <td>T5, BART, original Transformer</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="info-box">
+          <h4>Modern Trend</h4>
+          <p>Most modern large language models use the <strong>decoder-only</strong> architecture due to its simplicity and effectiveness for autoregressive text generation. The model predicts one token at a time, left to right.</p>
+        </div>
+      </section>
+
+      <section id="why-transformers">
+        <h2>Why Transformers Replaced RNNs</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Feature</th>
+                <th>RNN / LSTM</th>
+                <th>Transformer</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Parallelization</td>
+                <td>Sequential (slow)</td>
+                <td>Fully parallel (fast)</td>
+              </tr>
+              <tr>
+                <td>Long-range dependencies</td>
+                <td>Degrades over distance</td>
+                <td>Direct attention to any position</td>
+              </tr>
+              <tr>
+                <td>Training speed</td>
+                <td>Slow on GPUs</td>
+                <td>Highly efficient on GPUs/TPUs</td>
+              </tr>
+              <tr>
+                <td>Scalability</td>
+                <td>Limited</td>
+                <td>Scales to billions of parameters</td>
+              </tr>
+              <tr>
+                <td>Context window</td>
+                <td>~hundreds of tokens</td>
+                <td>Thousands to millions of tokens</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="training">
+        <h2>Training Objectives</h2>
+        <h3>Masked Language Modeling (Encoder models)</h3>
+        <p>Randomly mask tokens in the input and train the model to predict them. Used by BERT and similar models.</p>
+
+        <h3>Causal Language Modeling (Decoder models)</h3>
+        <p>Predict the next token given all previous tokens. This is the training objective for GPT, Claude, and most modern LLMs.</p>
+
+        <div class="flow-steps">
+          <div class="flow-step">Tokenize Input</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Embed + Position</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Self-Attention</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Feed-Forward</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Predict Next Token</div>
+        </div>
+      </section>
+
+      <section id="key-innovations">
+        <h2>Key Innovations Since 2017</h2>
+        <ul>
+          <li><strong>RoPE (Rotary Position Embedding)</strong> &mdash; Enables better extrapolation to longer sequences</li>
+          <li><strong>Flash Attention</strong> &mdash; Memory-efficient attention computation that avoids materializing the full attention matrix</li>
+          <li><strong>Grouped Query Attention (GQA)</strong> &mdash; Shares key-value heads across query heads to reduce memory usage</li>
+          <li><strong>Mixture of Experts (MoE)</strong> &mdash; Routes tokens to specialized sub-networks, increasing model capacity without proportional compute cost</li>
+          <li><strong>KV Cache</strong> &mdash; Caches key-value pairs during inference to avoid recomputation</li>
+          <li><strong>Sliding Window Attention</strong> &mdash; Limits attention to a local window for efficiency (used in Mistral)</li>
+        </ul>
+      </section>
+
+      <footer class="page-footer">
+        <a href="../index.html">&larr; Home</a>
+        <a href="foundation-models.html">Foundation Models &rarr;</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

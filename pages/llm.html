@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Large Language Models - AI &amp; GenAI Knowledge Base</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="../index.html" class="nav-brand">
+      <span class="brand-icon">&#129302;</span> AI &amp; GenAI Knowledge Base
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">Foundations</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html"><span class="nav-icon">&#127968;</span> Home &amp; Overview</a></li>
+      <li><a href="transformers.html"><span class="nav-icon">&#9881;</span> Transformer Model</a></li>
+      <li><a href="foundation-models.html"><span class="nav-icon">&#127959;</span> Foundation Models</a></li>
+      <li><a href="llm.html"><span class="nav-icon">&#128172;</span> Large Language Models</a></li>
+      <li><a href="generative-ai.html"><span class="nav-icon">&#127912;</span> Generative AI</a></li>
+    </ul>
+    <div class="sidebar-section">Agentic AI</div>
+    <ul class="sidebar-nav">
+      <li><a href="agentic-ai.html"><span class="nav-icon">&#129302;</span> Agentic AI</a></li>
+      <li><a href="agentic-workflows.html"><span class="nav-icon">&#128260;</span> Agentic Workflows</a></li>
+      <li><a href="agentic-design-patterns.html"><span class="nav-icon">&#128208;</span> Design Patterns</a></li>
+    </ul>
+    <div class="sidebar-section">Practice</div>
+    <ul class="sidebar-nav">
+      <li><a href="ai-sdlc.html"><span class="nav-icon">&#128187;</span> AI-Enabled SDLC</a></li>
+      <li><a href="prompt-engineering.html"><span class="nav-icon">&#128221;</span> Prompt Engineering</a></li>
+      <li><a href="tools-frameworks.html"><span class="nav-icon">&#128295;</span> Tools &amp; Frameworks</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span>/</span> <span>Large Language Models</span>
+      </div>
+
+      <div class="page-header">
+        <h1>Large Language Models (LLMs)</h1>
+        <p class="subtitle">Foundation models specialized in understanding and generating human language, trained on massive text corpora.</p>
+      </div>
+
+      <section id="what-are-llms">
+        <h2>What Are LLMs?</h2>
+        <p>Large Language Models are neural networks with billions of parameters, trained on vast amounts of text data to understand, generate, and reason about language. They work by predicting the next token in a sequence, and this simple objective, when applied at scale, produces remarkably capable systems.</p>
+
+        <div class="info-box">
+          <h4>Core Principle</h4>
+          <p>At their core, LLMs are <strong>next-token predictors</strong>. Given a sequence of tokens, they predict the probability distribution over the next token. Despite this seemingly simple mechanism, the resulting models can answer questions, write code, translate languages, reason through problems, and much more.</p>
+        </div>
+      </section>
+
+      <section id="how-llms-work">
+        <h2>How LLMs Work</h2>
+
+        <h3>Tokenization</h3>
+        <p>Text is broken into tokens (subword units) before being processed. Common tokenizers include BPE (Byte Pair Encoding), SentencePiece, and tiktoken. A typical token is 3-4 characters of English text.</p>
+        <pre><code>"Hello, how are you?" &rarr; ["Hello", ",", " how", " are", " you", "?"]</code></pre>
+
+        <h3>The Generation Process</h3>
+        <div class="flow-steps">
+          <div class="flow-step">Input Text</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Tokenize</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Embed</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Transformer Layers</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Predict Next Token</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Sample &amp; Repeat</div>
+        </div>
+
+        <h3>Decoding Strategies</h3>
+        <ul>
+          <li><strong>Greedy Decoding</strong> &mdash; Always pick the most probable token. Deterministic but can be repetitive.</li>
+          <li><strong>Temperature Sampling</strong> &mdash; Scale logits before sampling. Lower temperature = more deterministic, higher = more creative.</li>
+          <li><strong>Top-k Sampling</strong> &mdash; Only sample from the top k most probable tokens.</li>
+          <li><strong>Top-p (Nucleus) Sampling</strong> &mdash; Sample from the smallest set of tokens whose cumulative probability exceeds p.</li>
+        </ul>
+      </section>
+
+      <section id="training-pipeline">
+        <h2>Training Pipeline</h2>
+
+        <h3>Stage 1: Pre-training</h3>
+        <p>Train on trillions of tokens from diverse sources (web crawls, books, code, academic papers). The objective is next-token prediction (causal language modeling). This stage requires massive compute and produces a "base model."</p>
+
+        <h3>Stage 2: Supervised Fine-Tuning (SFT)</h3>
+        <p>Fine-tune the base model on high-quality instruction-response pairs created by human annotators. This teaches the model to follow instructions and produce helpful responses.</p>
+
+        <h3>Stage 3: Alignment (RLHF / DPO)</h3>
+        <p>Further refine the model using human preference data. RLHF trains a reward model on human comparisons, then uses reinforcement learning (PPO) to optimize the LLM. DPO simplifies this by directly optimizing on preference pairs without a separate reward model.</p>
+
+        <div class="diagram">
+<pre>
+  Pre-training (Trillions of tokens)
+         |
+         v
+  Base Model (raw text completion)
+         |
+    +----+----+
+    |         |
+    v         v
+   SFT     (optional: continued pre-training)
+    |
+    v
+  Instruction-tuned Model
+    |
+    v
+  RLHF / DPO Alignment
+    |
+    v
+  Production Model (helpful, harmless, honest)
+</pre>
+          <p class="diagram-caption">Figure: LLM training pipeline</p>
+        </div>
+      </section>
+
+      <section id="capabilities">
+        <h2>Capabilities</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Language Understanding</h3>
+            <p>Comprehension, summarization, sentiment analysis, classification, entity extraction.</p>
+          </div>
+          <div class="card">
+            <h3>Text Generation</h3>
+            <p>Creative writing, reports, emails, articles, documentation, dialog.</p>
+          </div>
+          <div class="card">
+            <h3>Code Generation</h3>
+            <p>Writing, debugging, explaining, and reviewing code across many programming languages.</p>
+          </div>
+          <div class="card">
+            <h3>Reasoning</h3>
+            <p>Logical reasoning, math, step-by-step problem solving, chain-of-thought.</p>
+          </div>
+          <div class="card">
+            <h3>Translation</h3>
+            <p>Translating between dozens of languages with near-human quality.</p>
+          </div>
+          <div class="card">
+            <h3>Tool Use</h3>
+            <p>Calling APIs, executing code, searching the web, interacting with databases.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="key-concepts">
+        <h2>Key Concepts</h2>
+
+        <h3>Context Window</h3>
+        <p>The maximum number of tokens a model can process in a single request (input + output). Modern models range from 4K to 1M+ tokens. Longer context windows allow processing entire codebases, long documents, or extended conversations.</p>
+
+        <h3>Parameters</h3>
+        <p>The learnable weights in the model. More parameters generally means more capacity, but also more compute for training and inference. Frontier models have hundreds of billions to trillions of parameters.</p>
+
+        <h3>Scaling Laws</h3>
+        <p>Research shows predictable relationships between model size, dataset size, compute, and performance. More of each generally leads to better results, following power-law curves (Chinchilla scaling laws).</p>
+
+        <h3>Inference Optimization</h3>
+        <ul>
+          <li><strong>Quantization</strong> &mdash; Reducing precision (e.g., FP16 to INT4) to decrease memory and speed up inference</li>
+          <li><strong>KV Cache</strong> &mdash; Caching key-value pairs to avoid recomputation during generation</li>
+          <li><strong>Speculative Decoding</strong> &mdash; Using a smaller model to draft tokens, verified by the larger model</li>
+          <li><strong>Batching</strong> &mdash; Processing multiple requests simultaneously for throughput</li>
+        </ul>
+      </section>
+
+      <section id="limitations">
+        <h2>Limitations</h2>
+        <ul>
+          <li><strong>Hallucination</strong> &mdash; Generating confident but factually incorrect statements</li>
+          <li><strong>Knowledge cutoff</strong> &mdash; Training data has a cutoff date; models don't know about recent events</li>
+          <li><strong>Context window limits</strong> &mdash; Cannot process arbitrarily long inputs</li>
+          <li><strong>Reasoning failures</strong> &mdash; Can struggle with complex logic, math, and multi-step reasoning</li>
+          <li><strong>Bias</strong> &mdash; May reflect biases present in training data</li>
+          <li><strong>Cost</strong> &mdash; Large models are expensive to run, especially at scale</li>
+          <li><strong>Sensitivity to prompts</strong> &mdash; Small changes in wording can significantly alter outputs</li>
+        </ul>
+      </section>
+
+      <footer class="page-footer">
+        <a href="foundation-models.html">&larr; Foundation Models</a>
+        <a href="generative-ai.html">Generative AI &rarr;</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic AI - AI &amp; GenAI Knowledge Base</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="../index.html" class="nav-brand">
+      <span class="brand-icon">&#129302;</span> AI &amp; GenAI Knowledge Base
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">Foundations</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html"><span class="nav-icon">&#127968;</span> Home &amp; Overview</a></li>
+      <li><a href="transformers.html"><span class="nav-icon">&#9881;</span> Transformer Model</a></li>
+      <li><a href="foundation-models.html"><span class="nav-icon">&#127959;</span> Foundation Models</a></li>
+      <li><a href="llm.html"><span class="nav-icon">&#128172;</span> Large Language Models</a></li>
+      <li><a href="generative-ai.html"><span class="nav-icon">&#127912;</span> Generative AI</a></li>
+    </ul>
+    <div class="sidebar-section">Agentic AI</div>
+    <ul class="sidebar-nav">
+      <li><a href="agentic-ai.html"><span class="nav-icon">&#129302;</span> Agentic AI</a></li>
+      <li><a href="agentic-workflows.html"><span class="nav-icon">&#128260;</span> Agentic Workflows</a></li>
+      <li><a href="agentic-design-patterns.html"><span class="nav-icon">&#128208;</span> Design Patterns</a></li>
+    </ul>
+    <div class="sidebar-section">Practice</div>
+    <ul class="sidebar-nav">
+      <li><a href="ai-sdlc.html"><span class="nav-icon">&#128187;</span> AI-Enabled SDLC</a></li>
+      <li><a href="prompt-engineering.html"><span class="nav-icon">&#128221;</span> Prompt Engineering</a></li>
+      <li><a href="tools-frameworks.html"><span class="nav-icon">&#128295;</span> Tools &amp; Frameworks</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span>/</span> <span>Agentic AI</span>
+      </div>
+
+      <div class="page-header">
+        <h1>Agentic AI</h1>
+        <p class="subtitle">AI systems that can autonomously plan, reason, use tools, and take actions to accomplish complex, multi-step goals.</p>
+      </div>
+
+      <section id="what-is-agentic">
+        <h2>What is Agentic AI?</h2>
+        <p>Agentic AI refers to AI systems that go beyond simple question-answering to autonomously take actions in pursuit of goals. An AI agent can break down complex tasks, create plans, execute steps, observe results, and adapt its approach &mdash; all with minimal human intervention.</p>
+
+        <p>The key distinction from standard LLM usage is <strong>autonomy</strong>: rather than responding to a single prompt, an agent operates in a loop &mdash; thinking, acting, observing, and iterating until the task is complete.</p>
+
+        <div class="info-box">
+          <h4>The Agent Loop</h4>
+          <p>An AI agent continuously cycles through: <strong>Perceive</strong> (understand the current state) &rarr; <strong>Think</strong> (reason about what to do) &rarr; <strong>Act</strong> (execute an action) &rarr; <strong>Observe</strong> (evaluate the result) &rarr; repeat until the goal is achieved.</p>
+        </div>
+      </section>
+
+      <section id="components">
+        <h2>Core Components of an AI Agent</h2>
+
+        <div class="diagram">
+<pre>
+                    +-------------------+
+                    |       User        |
+                    |    (Goal/Task)    |
+                    +--------+----------+
+                             |
+                             v
+                    +-------------------+
+                    |    LLM (Brain)    |
+                    |                   |
+                    |  - Reasoning      |
+                    |  - Planning       |
+                    |  - Decision-making|
+                    +--------+----------+
+                             |
+              +--------------+--------------+
+              |              |              |
+              v              v              v
+       +----------+   +----------+   +----------+
+       |  Memory  |   |  Tools   |   | Actions  |
+       |          |   |          |   |          |
+       | - Short  |   | - Search |   | - Read   |
+       |   term   |   | - Code   |   | - Write  |
+       | - Long   |   | - APIs   |   | - Execute|
+       |   term   |   | - DB     |   | - Deploy |
+       +----------+   +----------+   +----------+
+</pre>
+          <p class="diagram-caption">Figure: Core components of an AI agent</p>
+        </div>
+
+        <h3>1. LLM (The Brain)</h3>
+        <p>The foundation model that provides reasoning, language understanding, and decision-making capabilities. The LLM interprets the task, generates plans, and decides which tools to use.</p>
+
+        <h3>2. Memory</h3>
+        <ul>
+          <li><strong>Short-term (Working) Memory</strong> &mdash; The conversation context and recent observations. Limited by the context window.</li>
+          <li><strong>Long-term Memory</strong> &mdash; Persistent storage using vector databases, files, or external stores that the agent can query across sessions.</li>
+        </ul>
+
+        <h3>3. Tools</h3>
+        <p>External capabilities the agent can invoke: web search, code execution, file operations, API calls, database queries, calculators, etc. Tool use is what transforms an LLM from a chatbot into an agent.</p>
+
+        <h3>4. Planning &amp; Reasoning</h3>
+        <p>The ability to break down complex tasks into sub-tasks, create execution plans, and reason about which steps to take next. This can involve chain-of-thought reasoning, tree-of-thought exploration, or explicit planning frameworks.</p>
+      </section>
+
+      <section id="spectrum">
+        <h2>The Agentic Spectrum</h2>
+        <p>AI systems exist on a spectrum from simple to fully autonomous:</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Level</th>
+                <th>Description</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>L0: Chat</strong></td>
+                <td>Single prompt, single response</td>
+                <td>Basic ChatGPT conversation</td>
+              </tr>
+              <tr>
+                <td><strong>L1: Tool Use</strong></td>
+                <td>LLM calls tools within a single turn</td>
+                <td>Web search, code execution</td>
+              </tr>
+              <tr>
+                <td><strong>L2: Workflow</strong></td>
+                <td>Predefined multi-step flows with LLM at each step</td>
+                <td>RAG pipeline, CI/CD with AI review</td>
+              </tr>
+              <tr>
+                <td><strong>L3: Agent</strong></td>
+                <td>Autonomous loop: plan, act, observe, adapt</td>
+                <td>Claude Code, Devin, SWE-Agent</td>
+              </tr>
+              <tr>
+                <td><strong>L4: Multi-Agent</strong></td>
+                <td>Multiple specialized agents collaborating</td>
+                <td>CrewAI teams, AutoGen groups</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="examples">
+        <h2>Real-World AI Agents</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Claude Code</h3>
+            <p>Anthropic's CLI agent that reads codebases, writes code, runs tests, and manages git operations autonomously.</p>
+          </div>
+          <div class="card">
+            <h3>Devin</h3>
+            <p>An AI software engineer that can plan, write, debug, and deploy software with access to a full development environment.</p>
+          </div>
+          <div class="card">
+            <h3>GitHub Copilot Agent</h3>
+            <p>Assigns issues to an AI agent that creates branches, writes code, and opens pull requests autonomously.</p>
+          </div>
+          <div class="card">
+            <h3>Computer Use Agents</h3>
+            <p>Agents that interact with desktop/web GUIs by seeing the screen and controlling mouse/keyboard.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="challenges">
+        <h2>Challenges</h2>
+        <ul>
+          <li><strong>Reliability</strong> &mdash; Agents can compound errors across steps; a mistake early in a plan can cascade</li>
+          <li><strong>Safety</strong> &mdash; Autonomous actions carry risk (e.g., deleting files, sending emails, making purchases)</li>
+          <li><strong>Cost</strong> &mdash; Multi-step agent loops consume many LLM calls, increasing cost</li>
+          <li><strong>Evaluation</strong> &mdash; Measuring agent performance on open-ended tasks is difficult</li>
+          <li><strong>Human oversight</strong> &mdash; Balancing autonomy with the need for human approval at critical steps</li>
+          <li><strong>Context limits</strong> &mdash; Long agent runs can exceed context windows, requiring summarization strategies</li>
+        </ul>
+      </section>
+
+      <footer class="page-footer">
+        <a href="generative-ai.html">&larr; Generative AI</a>
+        <a href="agentic-workflows.html">Agentic Workflows &rarr;</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

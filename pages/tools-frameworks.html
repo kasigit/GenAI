@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tools &amp; Frameworks - AI &amp; GenAI Knowledge Base</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="../index.html" class="nav-brand">
+      <span class="brand-icon">&#129302;</span> AI &amp; GenAI Knowledge Base
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">Foundations</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html"><span class="nav-icon">&#127968;</span> Home &amp; Overview</a></li>
+      <li><a href="transformers.html"><span class="nav-icon">&#9881;</span> Transformer Model</a></li>
+      <li><a href="foundation-models.html"><span class="nav-icon">&#127959;</span> Foundation Models</a></li>
+      <li><a href="llm.html"><span class="nav-icon">&#128172;</span> Large Language Models</a></li>
+      <li><a href="generative-ai.html"><span class="nav-icon">&#127912;</span> Generative AI</a></li>
+    </ul>
+    <div class="sidebar-section">Agentic AI</div>
+    <ul class="sidebar-nav">
+      <li><a href="agentic-ai.html"><span class="nav-icon">&#129302;</span> Agentic AI</a></li>
+      <li><a href="agentic-workflows.html"><span class="nav-icon">&#128260;</span> Agentic Workflows</a></li>
+      <li><a href="agentic-design-patterns.html"><span class="nav-icon">&#128208;</span> Design Patterns</a></li>
+    </ul>
+    <div class="sidebar-section">Practice</div>
+    <ul class="sidebar-nav">
+      <li><a href="ai-sdlc.html"><span class="nav-icon">&#128187;</span> AI-Enabled SDLC</a></li>
+      <li><a href="prompt-engineering.html"><span class="nav-icon">&#128221;</span> Prompt Engineering</a></li>
+      <li><a href="tools-frameworks.html"><span class="nav-icon">&#128295;</span> Tools &amp; Frameworks</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span>/</span> <span>Tools &amp; Frameworks</span>
+      </div>
+
+      <div class="page-header">
+        <h1>AI Tools &amp; Frameworks</h1>
+        <p class="subtitle">A comprehensive guide to the tools, frameworks, libraries, and platforms powering modern AI/GenAI development.</p>
+      </div>
+
+      <section id="llm-providers">
+        <h2>LLM API Providers</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>Key Models</th>
+                <th>Strengths</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Anthropic</strong></td>
+                <td>Claude Opus, Sonnet, Haiku</td>
+                <td>Long context (200K), strong reasoning, safety, coding</td>
+              </tr>
+              <tr>
+                <td><strong>OpenAI</strong></td>
+                <td>GPT-4o, o1, o3</td>
+                <td>Broad ecosystem, multimodal, function calling</td>
+              </tr>
+              <tr>
+                <td><strong>Google</strong></td>
+                <td>Gemini 2.0, Flash</td>
+                <td>Natively multimodal, long context (1M+), Google integration</td>
+              </tr>
+              <tr>
+                <td><strong>AWS Bedrock</strong></td>
+                <td>Access to multiple providers</td>
+                <td>Enterprise, managed, multiple model choice</td>
+              </tr>
+              <tr>
+                <td><strong>Azure OpenAI</strong></td>
+                <td>OpenAI models on Azure</td>
+                <td>Enterprise compliance, Azure integration</td>
+              </tr>
+              <tr>
+                <td><strong>Together AI</strong></td>
+                <td>Open-source models</td>
+                <td>Cost-effective, wide open model selection</td>
+              </tr>
+              <tr>
+                <td><strong>Groq</strong></td>
+                <td>LLaMA, Mixtral</td>
+                <td>Extremely fast inference (LPU hardware)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="orchestration">
+        <h2>Orchestration &amp; Agent Frameworks</h2>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>LangChain</h3>
+            <p>The most widely adopted framework for building LLM applications. Provides chains, agents, tool integrations, and memory management. Large ecosystem of integrations.</p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>LangGraph</h3>
+            <p>Graph-based framework for building stateful, multi-actor agent workflows. Built on top of LangChain. Supports cycles, branching, human-in-the-loop, and persistence.</p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>LlamaIndex</h3>
+            <p>Data framework for LLM applications. Excels at data ingestion, indexing, and retrieval (RAG). Strong support for structured and unstructured data sources.</p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>CrewAI</h3>
+            <p>Framework for orchestrating role-based multi-agent systems. Define agents with roles, goals, and backstories. Agents collaborate through tasks and processes.</p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>AutoGen (Microsoft)</h3>
+            <p>Multi-agent conversation framework. Agents communicate via messages and can include humans in the loop. Strong support for group chat patterns.</p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Claude Agent SDK</h3>
+            <p>Anthropic's SDK for building agents powered by Claude. Code-first approach with built-in tool use, sub-agents, and guardrails.</p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+              <span class="tag">TypeScript</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Semantic Kernel (Microsoft)</h3>
+            <p>SDK for integrating LLMs into enterprise applications. Strong .NET support. Plugins, planners, and memory for building AI features.</p>
+            <div class="tag-list">
+              <span class="tag">C#</span>
+              <span class="tag">Python</span>
+              <span class="tag">Java</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Haystack (deepset)</h3>
+            <p>End-to-end framework for building NLP and RAG pipelines. Pipeline-based architecture with modular components for retrieval, generation, and evaluation.</p>
+            <div class="tag-list">
+              <span class="tag">Python</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="vector-dbs">
+        <h2>Vector Databases</h2>
+        <p>Vector databases store and index high-dimensional embeddings for fast similarity search. They are essential for RAG, semantic search, and recommendation systems.</p>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Database</th>
+                <th>Type</th>
+                <th>Key Features</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Pinecone</strong></td>
+                <td>Managed cloud</td>
+                <td>Fully managed, low-latency, metadata filtering, hybrid search</td>
+              </tr>
+              <tr>
+                <td><strong>Weaviate</strong></td>
+                <td>Open-source / cloud</td>
+                <td>Multi-modal, GraphQL API, hybrid search, modules</td>
+              </tr>
+              <tr>
+                <td><strong>Chroma</strong></td>
+                <td>Open-source</td>
+                <td>Simple API, in-memory or persistent, great for prototyping</td>
+              </tr>
+              <tr>
+                <td><strong>Qdrant</strong></td>
+                <td>Open-source / cloud</td>
+                <td>Rust-based, fast, filtering, payload support</td>
+              </tr>
+              <tr>
+                <td><strong>Milvus / Zilliz</strong></td>
+                <td>Open-source / cloud</td>
+                <td>Scalable, GPU-accelerated, multiple index types</td>
+              </tr>
+              <tr>
+                <td><strong>pgvector</strong></td>
+                <td>PostgreSQL extension</td>
+                <td>Vector search in existing Postgres, easy to add to apps</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="ml-platforms">
+        <h2>ML &amp; Model Platforms</h2>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>Hugging Face</h3>
+            <p>The central hub for open-source AI. Host and share models, datasets, and Spaces (demos). Transformers library for model inference and fine-tuning.</p>
+          </div>
+
+          <div class="card">
+            <h3>PyTorch</h3>
+            <p>The dominant deep learning framework. Dynamic computation graphs, extensive ecosystem, and first choice for AI research and training.</p>
+          </div>
+
+          <div class="card">
+            <h3>Weights &amp; Biases (W&amp;B)</h3>
+            <p>Experiment tracking, model monitoring, dataset versioning, and hyperparameter optimization. The MLOps standard for tracking experiments.</p>
+          </div>
+
+          <div class="card">
+            <h3>vLLM</h3>
+            <p>High-throughput LLM inference engine. PagedAttention for efficient memory management. The standard for self-hosting LLMs in production.</p>
+          </div>
+
+          <div class="card">
+            <h3>Ollama</h3>
+            <p>Run open-source LLMs locally with a simple CLI. Supports LLaMA, Mistral, Phi, and many other models. Great for local development and testing.</p>
+          </div>
+
+          <div class="card">
+            <h3>ONNX Runtime</h3>
+            <p>Cross-platform inference engine for optimized model deployment. Convert models from PyTorch/TensorFlow to ONNX for faster inference.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="coding-tools">
+        <h2>AI Coding Tools</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Tool</th>
+                <th>Category</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Claude Code</strong></td>
+                <td>CLI Agent</td>
+                <td>Autonomous coding agent that reads, writes, and executes code in your terminal</td>
+              </tr>
+              <tr>
+                <td><strong>GitHub Copilot</strong></td>
+                <td>IDE Extension + Agent</td>
+                <td>Inline completion, chat, and autonomous PR creation</td>
+              </tr>
+              <tr>
+                <td><strong>Cursor</strong></td>
+                <td>AI-native IDE</td>
+                <td>VS Code fork with deep AI integration, multi-file editing</td>
+              </tr>
+              <tr>
+                <td><strong>Windsurf</strong></td>
+                <td>AI-native IDE</td>
+                <td>Cascade flow for multi-step tasks, deep codebase understanding</td>
+              </tr>
+              <tr>
+                <td><strong>Aider</strong></td>
+                <td>CLI Tool</td>
+                <td>Terminal-based pair programming with git awareness</td>
+              </tr>
+              <tr>
+                <td><strong>Cody (Sourcegraph)</strong></td>
+                <td>IDE Extension</td>
+                <td>Context-aware coding assistant using entire codebase as context</td>
+              </tr>
+              <tr>
+                <td><strong>Continue</strong></td>
+                <td>IDE Extension (OSS)</td>
+                <td>Open-source AI code assistant, supports any LLM provider</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="evaluation">
+        <h2>Evaluation &amp; Observability</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Tool</th>
+                <th>Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>LangSmith</strong></td>
+                <td>Tracing, evaluation, and monitoring for LLM applications (by LangChain)</td>
+              </tr>
+              <tr>
+                <td><strong>Braintrust</strong></td>
+                <td>Prompt evaluation, logging, and A/B testing for LLM outputs</td>
+              </tr>
+              <tr>
+                <td><strong>Arize / Phoenix</strong></td>
+                <td>LLM observability, trace visualization, evaluation</td>
+              </tr>
+              <tr>
+                <td><strong>Promptfoo</strong></td>
+                <td>Open-source prompt testing and evaluation framework</td>
+              </tr>
+              <tr>
+                <td><strong>LMSYS Chatbot Arena</strong></td>
+                <td>Community-driven LLM benchmarking via blind comparison</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="protocols">
+        <h2>Protocols &amp; Standards</h2>
+
+        <h3>MCP (Model Context Protocol)</h3>
+        <p>An open protocol (by Anthropic) that standardizes how AI applications provide context to LLMs. MCP servers expose tools and resources that any MCP-compatible client can use. Think of it as a "USB-C for AI context" &mdash; a universal way to connect AI models to data sources and tools.</p>
+
+        <h3>OpenAI Function Calling</h3>
+        <p>A widely adopted format for describing tools to LLMs using JSON Schema. The model outputs structured JSON to invoke tools, and the system executes them and returns results.</p>
+
+        <h3>A2A (Agent-to-Agent Protocol)</h3>
+        <p>Google's open protocol for agent interoperability. Defines how agents discover each other's capabilities, communicate tasks, and exchange results across different platforms.</p>
+      </section>
+
+      <section id="choosing">
+        <h2>How to Choose</h2>
+        <div class="info-box">
+          <h4>Decision Framework</h4>
+          <p>Start with the simplest tool that solves your problem. Use direct API calls before frameworks, frameworks before platforms. Add complexity only when you hit a wall with the simpler approach.</p>
+        </div>
+
+        <ul>
+          <li><strong>Simple LLM calls</strong> &rarr; Use the provider's SDK directly (Anthropic SDK, OpenAI SDK)</li>
+          <li><strong>RAG applications</strong> &rarr; LlamaIndex or LangChain + vector database</li>
+          <li><strong>Agent systems</strong> &rarr; LangGraph, Claude Agent SDK, or CrewAI</li>
+          <li><strong>Multi-agent</strong> &rarr; CrewAI, AutoGen, or LangGraph</li>
+          <li><strong>Self-hosted models</strong> &rarr; Ollama (dev), vLLM (production)</li>
+          <li><strong>Coding assistance</strong> &rarr; Claude Code, Cursor, or GitHub Copilot</li>
+        </ul>
+      </section>
+
+      <footer class="page-footer">
+        <a href="prompt-engineering.html">&larr; Prompt Engineering</a>
+        <a href="../index.html">Back to Home &rarr;</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

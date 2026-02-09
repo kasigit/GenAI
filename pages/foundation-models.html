@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Foundation Models - AI &amp; GenAI Knowledge Base</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="../index.html" class="nav-brand">
+      <span class="brand-icon">&#129302;</span> AI &amp; GenAI Knowledge Base
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">Foundations</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html"><span class="nav-icon">&#127968;</span> Home &amp; Overview</a></li>
+      <li><a href="transformers.html"><span class="nav-icon">&#9881;</span> Transformer Model</a></li>
+      <li><a href="foundation-models.html"><span class="nav-icon">&#127959;</span> Foundation Models</a></li>
+      <li><a href="llm.html"><span class="nav-icon">&#128172;</span> Large Language Models</a></li>
+      <li><a href="generative-ai.html"><span class="nav-icon">&#127912;</span> Generative AI</a></li>
+    </ul>
+    <div class="sidebar-section">Agentic AI</div>
+    <ul class="sidebar-nav">
+      <li><a href="agentic-ai.html"><span class="nav-icon">&#129302;</span> Agentic AI</a></li>
+      <li><a href="agentic-workflows.html"><span class="nav-icon">&#128260;</span> Agentic Workflows</a></li>
+      <li><a href="agentic-design-patterns.html"><span class="nav-icon">&#128208;</span> Design Patterns</a></li>
+    </ul>
+    <div class="sidebar-section">Practice</div>
+    <ul class="sidebar-nav">
+      <li><a href="ai-sdlc.html"><span class="nav-icon">&#128187;</span> AI-Enabled SDLC</a></li>
+      <li><a href="prompt-engineering.html"><span class="nav-icon">&#128221;</span> Prompt Engineering</a></li>
+      <li><a href="tools-frameworks.html"><span class="nav-icon">&#128295;</span> Tools &amp; Frameworks</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span>/</span> <span>Foundation Models</span>
+      </div>
+
+      <div class="page-header">
+        <h1>Foundation Models</h1>
+        <p class="subtitle">Large-scale pre-trained models that serve as the base ("foundation") for a wide variety of downstream tasks and applications.</p>
+      </div>
+
+      <section id="what-are-fm">
+        <h2>What Are Foundation Models?</h2>
+        <p>Foundation models are AI models trained on broad, diverse data at scale that can be adapted (fine-tuned, prompted, or used as-is) to a wide range of downstream tasks. The term was coined by Stanford's Center for Research on Foundation Models (CRFM) in 2021.</p>
+        <p>Unlike traditional ML models trained for a single task, foundation models are <strong>general-purpose</strong>. A single foundation model can summarize text, answer questions, translate languages, write code, analyze images, and more &mdash; often without any additional training.</p>
+
+        <div class="info-box">
+          <h4>Key Characteristic</h4>
+          <p>Foundation models exhibit <strong>emergent capabilities</strong> &mdash; abilities that were not explicitly programmed or trained for but arise from the scale and diversity of the training process.</p>
+        </div>
+      </section>
+
+      <section id="how-built">
+        <h2>How Foundation Models Are Built</h2>
+
+        <div class="flow-steps">
+          <div class="flow-step">Collect Massive Dataset</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Pre-train on Self-Supervised Objectives</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Fine-tune / Align</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Deploy &amp; Adapt</div>
+        </div>
+
+        <h3>1. Pre-training</h3>
+        <p>The model is trained on massive, unlabeled datasets (internet text, books, code, images, etc.) using self-supervised learning objectives like next-token prediction or masked language modeling. This phase requires enormous compute &mdash; thousands of GPUs running for weeks or months.</p>
+
+        <h3>2. Fine-tuning</h3>
+        <p>After pre-training, the model can be fine-tuned on specific tasks with smaller, labeled datasets. Common fine-tuning methods include:</p>
+        <ul>
+          <li><strong>Supervised Fine-Tuning (SFT)</strong> &mdash; Training on curated prompt-response pairs</li>
+          <li><strong>RLHF (Reinforcement Learning from Human Feedback)</strong> &mdash; Using human preferences to align model outputs</li>
+          <li><strong>DPO (Direct Preference Optimization)</strong> &mdash; A simpler alternative to RLHF</li>
+          <li><strong>LoRA / QLoRA</strong> &mdash; Parameter-efficient fine-tuning that modifies only a small subset of weights</li>
+        </ul>
+
+        <h3>3. Adaptation Without Fine-tuning</h3>
+        <p>Foundation models can also be adapted through:</p>
+        <ul>
+          <li><strong>Prompting</strong> &mdash; Providing instructions and examples in the input</li>
+          <li><strong>In-context learning</strong> &mdash; Including examples in the prompt (few-shot)</li>
+          <li><strong>RAG</strong> &mdash; Augmenting the model with retrieved external knowledge</li>
+          <li><strong>Tool use</strong> &mdash; Giving the model access to external APIs and tools</li>
+        </ul>
+      </section>
+
+      <section id="types">
+        <h2>Types of Foundation Models</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Type</th>
+                <th>Input/Output</th>
+                <th>Examples</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Language Models (LLMs)</strong></td>
+                <td>Text &rarr; Text</td>
+                <td>GPT-4, Claude, LLaMA, Gemini</td>
+              </tr>
+              <tr>
+                <td><strong>Vision Models</strong></td>
+                <td>Image &rarr; Labels/Features</td>
+                <td>ViT, DINOv2, SAM</td>
+              </tr>
+              <tr>
+                <td><strong>Multimodal Models</strong></td>
+                <td>Text + Image &rarr; Text</td>
+                <td>GPT-4V, Claude 3, Gemini</td>
+              </tr>
+              <tr>
+                <td><strong>Image Generation</strong></td>
+                <td>Text &rarr; Image</td>
+                <td>DALL-E 3, Stable Diffusion, Midjourney</td>
+              </tr>
+              <tr>
+                <td><strong>Video Models</strong></td>
+                <td>Text/Image &rarr; Video</td>
+                <td>Sora, Runway Gen-3</td>
+              </tr>
+              <tr>
+                <td><strong>Code Models</strong></td>
+                <td>Text &rarr; Code</td>
+                <td>Codex, CodeLlama, StarCoder</td>
+              </tr>
+              <tr>
+                <td><strong>Audio/Speech</strong></td>
+                <td>Audio &harr; Text</td>
+                <td>Whisper, Bark, MusicGen</td>
+              </tr>
+              <tr>
+                <td><strong>Embedding Models</strong></td>
+                <td>Text &rarr; Vector</td>
+                <td>text-embedding-3, E5, BGE</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="characteristics">
+        <h2>Key Characteristics</h2>
+        <ul>
+          <li><strong>Scale</strong> &mdash; Billions to trillions of parameters, trained on terabytes of data</li>
+          <li><strong>Generality</strong> &mdash; Perform well on many tasks without task-specific training</li>
+          <li><strong>Transfer learning</strong> &mdash; Knowledge from pre-training transfers to new domains</li>
+          <li><strong>Emergent abilities</strong> &mdash; New capabilities appear at certain scale thresholds</li>
+          <li><strong>Few-shot learning</strong> &mdash; Can learn new tasks from just a few examples in the prompt</li>
+          <li><strong>Homogenization</strong> &mdash; Many applications now share the same base model</li>
+        </ul>
+      </section>
+
+      <section id="landscape">
+        <h2>The Foundation Model Landscape</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>Model Family</th>
+                <th>Open/Closed</th>
+                <th>Notable Features</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Anthropic</td>
+                <td>Claude 3.x / 4</td>
+                <td>Closed (API)</td>
+                <td>Constitutional AI, long context, strong reasoning</td>
+              </tr>
+              <tr>
+                <td>OpenAI</td>
+                <td>GPT-4 / o1 / o3</td>
+                <td>Closed (API)</td>
+                <td>Multimodal, reasoning chains, broad capabilities</td>
+              </tr>
+              <tr>
+                <td>Google</td>
+                <td>Gemini</td>
+                <td>Closed (API)</td>
+                <td>Natively multimodal, long context</td>
+              </tr>
+              <tr>
+                <td>Meta</td>
+                <td>LLaMA 3</td>
+                <td>Open weights</td>
+                <td>Strong open model, widely adopted</td>
+              </tr>
+              <tr>
+                <td>Mistral</td>
+                <td>Mistral / Mixtral</td>
+                <td>Open weights</td>
+                <td>Efficient MoE architecture</td>
+              </tr>
+              <tr>
+                <td>DeepSeek</td>
+                <td>DeepSeek-V3 / R1</td>
+                <td>Open weights</td>
+                <td>Strong reasoning, competitive performance</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="challenges">
+        <h2>Challenges &amp; Considerations</h2>
+        <ul>
+          <li><strong>Cost</strong> &mdash; Training a frontier foundation model costs tens to hundreds of millions of dollars</li>
+          <li><strong>Data quality</strong> &mdash; Model behavior is shaped by training data, including its biases and errors</li>
+          <li><strong>Hallucination</strong> &mdash; Models can generate plausible but factually incorrect information</li>
+          <li><strong>Safety &amp; alignment</strong> &mdash; Ensuring models behave according to human values and intentions</li>
+          <li><strong>Environmental impact</strong> &mdash; Significant energy consumption during training and inference</li>
+          <li><strong>Concentration of power</strong> &mdash; Only a few organizations can build frontier models</li>
+        </ul>
+      </section>
+
+      <footer class="page-footer">
+        <a href="transformers.html">&larr; Transformer Model</a>
+        <a href="llm.html">Large Language Models &rarr;</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

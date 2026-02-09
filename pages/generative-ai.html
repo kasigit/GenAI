@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generative AI - AI &amp; GenAI Knowledge Base</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="../index.html" class="nav-brand">
+      <span class="brand-icon">&#129302;</span> AI &amp; GenAI Knowledge Base
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">Foundations</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html"><span class="nav-icon">&#127968;</span> Home &amp; Overview</a></li>
+      <li><a href="transformers.html"><span class="nav-icon">&#9881;</span> Transformer Model</a></li>
+      <li><a href="foundation-models.html"><span class="nav-icon">&#127959;</span> Foundation Models</a></li>
+      <li><a href="llm.html"><span class="nav-icon">&#128172;</span> Large Language Models</a></li>
+      <li><a href="generative-ai.html"><span class="nav-icon">&#127912;</span> Generative AI</a></li>
+    </ul>
+    <div class="sidebar-section">Agentic AI</div>
+    <ul class="sidebar-nav">
+      <li><a href="agentic-ai.html"><span class="nav-icon">&#129302;</span> Agentic AI</a></li>
+      <li><a href="agentic-workflows.html"><span class="nav-icon">&#128260;</span> Agentic Workflows</a></li>
+      <li><a href="agentic-design-patterns.html"><span class="nav-icon">&#128208;</span> Design Patterns</a></li>
+    </ul>
+    <div class="sidebar-section">Practice</div>
+    <ul class="sidebar-nav">
+      <li><a href="ai-sdlc.html"><span class="nav-icon">&#128187;</span> AI-Enabled SDLC</a></li>
+      <li><a href="prompt-engineering.html"><span class="nav-icon">&#128221;</span> Prompt Engineering</a></li>
+      <li><a href="tools-frameworks.html"><span class="nav-icon">&#128295;</span> Tools &amp; Frameworks</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span>/</span> <span>Generative AI</span>
+      </div>
+
+      <div class="page-header">
+        <h1>Generative AI</h1>
+        <p class="subtitle">AI systems that create new content &mdash; text, images, code, audio, video &mdash; rather than simply analyzing or classifying existing data.</p>
+      </div>
+
+      <section id="overview">
+        <h2>What is Generative AI?</h2>
+        <p>Generative AI refers to artificial intelligence systems that can generate new, original content based on patterns learned from training data. Unlike discriminative models that classify or predict labels, generative models learn the underlying distribution of the data and can produce new samples from it.</p>
+        <p>The explosive growth of generative AI since 2022 has been driven by advances in transformer architectures, massive training datasets, and alignment techniques that make models useful and safe for real-world applications.</p>
+      </section>
+
+      <section id="modalities">
+        <h2>Generative AI by Modality</h2>
+
+        <h3>Text Generation</h3>
+        <p>The most mature form of generative AI. LLMs generate text through autoregressive next-token prediction. Applications include chatbots, content creation, summarization, translation, and code generation.</p>
+        <div class="tag-list">
+          <span class="tag">ChatGPT</span>
+          <span class="tag">Claude</span>
+          <span class="tag">Gemini</span>
+          <span class="tag">LLaMA</span>
+          <span class="tag">Mistral</span>
+        </div>
+
+        <h3>Image Generation</h3>
+        <p>Models that create images from text descriptions (text-to-image). Key approaches include:</p>
+        <ul>
+          <li><strong>Diffusion Models</strong> &mdash; Start from noise and iteratively denoise to produce an image (Stable Diffusion, DALL-E 3, Midjourney)</li>
+          <li><strong>GANs (Generative Adversarial Networks)</strong> &mdash; Two networks (generator and discriminator) compete, producing increasingly realistic images (StyleGAN)</li>
+          <li><strong>Autoregressive</strong> &mdash; Generate images token by token, similar to text (DALL-E original)</li>
+        </ul>
+        <div class="tag-list">
+          <span class="tag">DALL-E 3</span>
+          <span class="tag">Midjourney</span>
+          <span class="tag">Stable Diffusion</span>
+          <span class="tag">Flux</span>
+        </div>
+
+        <h3>Code Generation</h3>
+        <p>LLMs trained or fine-tuned on source code can write, debug, explain, and refactor code. They power coding assistants and autonomous development tools.</p>
+        <div class="tag-list">
+          <span class="tag">GitHub Copilot</span>
+          <span class="tag">Claude Code</span>
+          <span class="tag">Cursor</span>
+          <span class="tag">CodeLlama</span>
+        </div>
+
+        <h3>Audio &amp; Music</h3>
+        <p>Text-to-speech (TTS), voice cloning, music composition, and sound effects generation.</p>
+        <div class="tag-list">
+          <span class="tag">ElevenLabs</span>
+          <span class="tag">Suno</span>
+          <span class="tag">MusicGen</span>
+          <span class="tag">Bark</span>
+        </div>
+
+        <h3>Video Generation</h3>
+        <p>An emerging frontier &mdash; generating video from text prompts or images. Combines diffusion techniques with temporal modeling.</p>
+        <div class="tag-list">
+          <span class="tag">Sora</span>
+          <span class="tag">Runway Gen-3</span>
+          <span class="tag">Pika</span>
+          <span class="tag">Kling</span>
+        </div>
+      </section>
+
+      <section id="architectures">
+        <h2>Key Architectures</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Architecture</th>
+                <th>How It Works</th>
+                <th>Strengths</th>
+                <th>Used For</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Autoregressive (Transformers)</strong></td>
+                <td>Generate tokens one at a time, left-to-right</td>
+                <td>Excellent for sequential data, scalable</td>
+                <td>Text, code</td>
+              </tr>
+              <tr>
+                <td><strong>Diffusion Models</strong></td>
+                <td>Iteratively denoise random noise into output</td>
+                <td>High-quality images, controllable</td>
+                <td>Images, video, audio</td>
+              </tr>
+              <tr>
+                <td><strong>GANs</strong></td>
+                <td>Generator vs. discriminator adversarial training</td>
+                <td>Fast generation, sharp images</td>
+                <td>Images, style transfer</td>
+              </tr>
+              <tr>
+                <td><strong>VAEs</strong></td>
+                <td>Encode to latent space, decode back</td>
+                <td>Smooth latent space, interpolation</td>
+                <td>Image variation, anomaly detection</td>
+              </tr>
+              <tr>
+                <td><strong>Flow Models</strong></td>
+                <td>Invertible transformations between data and noise</td>
+                <td>Exact likelihood, efficient</td>
+                <td>Images, molecular design</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="applications">
+        <h2>Applications</h2>
+        <div class="card-grid">
+          <div class="card">
+            <h3>Content Creation</h3>
+            <p>Blog posts, marketing copy, social media content, product descriptions, creative writing.</p>
+          </div>
+          <div class="card">
+            <h3>Software Development</h3>
+            <p>Code generation, debugging, code review, documentation, test generation.</p>
+          </div>
+          <div class="card">
+            <h3>Design &amp; Creative</h3>
+            <p>UI mockups, illustrations, logos, concept art, video editing, music production.</p>
+          </div>
+          <div class="card">
+            <h3>Research &amp; Analysis</h3>
+            <p>Literature review, data analysis, hypothesis generation, report writing.</p>
+          </div>
+          <div class="card">
+            <h3>Education</h3>
+            <p>Personalized tutoring, curriculum generation, interactive learning, assessment creation.</p>
+          </div>
+          <div class="card">
+            <h3>Customer Support</h3>
+            <p>Chatbots, FAQ generation, ticket routing, response drafting, knowledge base creation.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="rag">
+        <h2>Retrieval-Augmented Generation (RAG)</h2>
+        <p>RAG is a technique that enhances LLM outputs by retrieving relevant information from external knowledge sources before generating a response. This addresses the knowledge cutoff and hallucination problems.</p>
+
+        <div class="flow-steps">
+          <div class="flow-step">User Query</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Embed Query</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Search Vector DB</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Retrieve Context</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Augment Prompt</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Generate Answer</div>
+        </div>
+
+        <h3>RAG Components</h3>
+        <ul>
+          <li><strong>Document loader</strong> &mdash; Ingests documents (PDFs, web pages, databases)</li>
+          <li><strong>Text splitter</strong> &mdash; Chunks documents into manageable pieces</li>
+          <li><strong>Embedding model</strong> &mdash; Converts text chunks into vector representations</li>
+          <li><strong>Vector store</strong> &mdash; Stores and indexes embeddings for fast similarity search</li>
+          <li><strong>Retriever</strong> &mdash; Finds the most relevant chunks for a given query</li>
+          <li><strong>Generator (LLM)</strong> &mdash; Produces the final answer using retrieved context</li>
+        </ul>
+      </section>
+
+      <section id="challenges">
+        <h2>Challenges</h2>
+        <ul>
+          <li><strong>Hallucination</strong> &mdash; Generating plausible but incorrect or fabricated content</li>
+          <li><strong>Copyright &amp; IP</strong> &mdash; Questions about the use of copyrighted training data and ownership of generated content</li>
+          <li><strong>Deepfakes</strong> &mdash; Potential for misuse in creating deceptive media</li>
+          <li><strong>Quality control</strong> &mdash; Outputs need human review for accuracy and appropriateness</li>
+          <li><strong>Environmental cost</strong> &mdash; Large models require significant energy for training and inference</li>
+          <li><strong>Evaluation</strong> &mdash; Measuring quality of generated content is inherently subjective</li>
+        </ul>
+      </section>
+
+      <footer class="page-footer">
+        <a href="llm.html">&larr; Large Language Models</a>
+        <a href="agentic-ai.html">Agentic AI &rarr;</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

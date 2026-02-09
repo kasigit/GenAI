@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agentic Workflows - AI &amp; GenAI Knowledge Base</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <nav class="top-nav">
+    <a href="../index.html" class="nav-brand">
+      <span class="brand-icon">&#129302;</span> AI &amp; GenAI Knowledge Base
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+  </nav>
+
+  <aside class="sidebar">
+    <div class="sidebar-section">Foundations</div>
+    <ul class="sidebar-nav">
+      <li><a href="../index.html"><span class="nav-icon">&#127968;</span> Home &amp; Overview</a></li>
+      <li><a href="transformers.html"><span class="nav-icon">&#9881;</span> Transformer Model</a></li>
+      <li><a href="foundation-models.html"><span class="nav-icon">&#127959;</span> Foundation Models</a></li>
+      <li><a href="llm.html"><span class="nav-icon">&#128172;</span> Large Language Models</a></li>
+      <li><a href="generative-ai.html"><span class="nav-icon">&#127912;</span> Generative AI</a></li>
+    </ul>
+    <div class="sidebar-section">Agentic AI</div>
+    <ul class="sidebar-nav">
+      <li><a href="agentic-ai.html"><span class="nav-icon">&#129302;</span> Agentic AI</a></li>
+      <li><a href="agentic-workflows.html"><span class="nav-icon">&#128260;</span> Agentic Workflows</a></li>
+      <li><a href="agentic-design-patterns.html"><span class="nav-icon">&#128208;</span> Design Patterns</a></li>
+    </ul>
+    <div class="sidebar-section">Practice</div>
+    <ul class="sidebar-nav">
+      <li><a href="ai-sdlc.html"><span class="nav-icon">&#128187;</span> AI-Enabled SDLC</a></li>
+      <li><a href="prompt-engineering.html"><span class="nav-icon">&#128221;</span> Prompt Engineering</a></li>
+      <li><a href="tools-frameworks.html"><span class="nav-icon">&#128295;</span> Tools &amp; Frameworks</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <div class="breadcrumb">
+        <a href="../index.html">Home</a> <span>/</span> <span>Agentic Workflows</span>
+      </div>
+
+      <div class="page-header">
+        <h1>Agentic Workflows</h1>
+        <p class="subtitle">Orchestrating AI agents into structured, multi-step processes with planning, execution, feedback loops, and human oversight.</p>
+      </div>
+
+      <section id="overview">
+        <h2>What Are Agentic Workflows?</h2>
+        <p>Agentic workflows are structured processes in which one or more AI agents collaborate to accomplish a task. Unlike a single LLM call, agentic workflows involve multiple steps, tool interactions, decision points, and iterative refinement. They represent the operational layer that turns AI capabilities into reliable, production-grade solutions.</p>
+
+        <div class="info-box">
+          <h4>Workflows vs. Agents</h4>
+          <p><strong>Workflows</strong> are predefined sequences where the control flow is determined by code. <strong>Agents</strong> are systems where the LLM dynamically determines the control flow. In practice, most production systems combine both &mdash; structured workflows with agentic steps at key points.</p>
+        </div>
+      </section>
+
+      <section id="building-blocks">
+        <h2>Building Blocks</h2>
+
+        <h3>1. Prompt Chaining</h3>
+        <p>Breaking a task into a sequence of LLM calls, where each call's output feeds into the next. Each step can have its own specialized prompt, validation, and error handling.</p>
+
+        <div class="flow-steps">
+          <div class="flow-step">Extract Requirements</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Generate Plan</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Write Code</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Review &amp; Fix</div>
+          <span class="flow-arrow">&rarr;</span>
+          <div class="flow-step">Test</div>
+        </div>
+
+        <h3>2. Routing</h3>
+        <p>Using an LLM to classify input and route it to specialized handlers. For example, a customer support system might route queries to billing, technical, or general agents based on intent classification.</p>
+
+        <h3>3. Parallelization</h3>
+        <p>Running multiple LLM calls simultaneously when tasks are independent. Two patterns:</p>
+        <ul>
+          <li><strong>Sectioning</strong> &mdash; Split a task into independent subtasks processed in parallel</li>
+          <li><strong>Voting</strong> &mdash; Run the same task multiple times and aggregate results for higher quality</li>
+        </ul>
+
+        <h3>4. Orchestrator-Workers</h3>
+        <p>A central orchestrator LLM that dynamically breaks tasks into subtasks, delegates them to worker agents, and synthesizes the results. The orchestrator adjusts the plan based on intermediate outcomes.</p>
+
+        <h3>5. Evaluator-Optimizer</h3>
+        <p>One LLM generates output while another evaluates it, providing feedback for iterative improvement. The loop continues until the evaluator approves the output or a maximum iteration count is reached.</p>
+
+        <div class="diagram">
+<pre>
+  +-------------+        +-----------+        +-----------+
+  |  Generator  | -----> | Evaluator | -----> | Pass/Fail |
+  |   (LLM 1)  | <----- |  (LLM 2)  |        |  Decision |
+  +-------------+        +-----------+        +-----------+
+       ^                       |                    |
+       |                  Feedback              If Pass:
+       +--- Revise if Fail <---+              Return Output
+</pre>
+          <p class="diagram-caption">Figure: Evaluator-Optimizer loop</p>
+        </div>
+      </section>
+
+      <section id="common-workflows">
+        <h2>Common Agentic Workflow Patterns</h2>
+
+        <h3>Code Generation Workflow</h3>
+        <ol>
+          <li>Understand the requirement (from issue, ticket, or conversation)</li>
+          <li>Explore the codebase to find relevant files and patterns</li>
+          <li>Plan the changes needed</li>
+          <li>Generate code changes</li>
+          <li>Run tests and linters</li>
+          <li>If failures, analyze errors and fix &mdash; go to step 4</li>
+          <li>Create a commit or pull request</li>
+        </ol>
+
+        <h3>RAG Workflow</h3>
+        <ol>
+          <li>Receive user query</li>
+          <li>Optionally rewrite/expand the query for better retrieval</li>
+          <li>Search vector store for relevant documents</li>
+          <li>Rank and filter retrieved chunks</li>
+          <li>Construct a prompt with the query and retrieved context</li>
+          <li>Generate a grounded response</li>
+          <li>Optionally verify the response against sources</li>
+        </ol>
+
+        <h3>Research &amp; Analysis Workflow</h3>
+        <ol>
+          <li>Decompose the research question into sub-questions</li>
+          <li>Search multiple sources in parallel for each sub-question</li>
+          <li>Synthesize findings from each sub-question</li>
+          <li>Cross-reference and verify key claims</li>
+          <li>Produce a structured report with citations</li>
+        </ol>
+      </section>
+
+      <section id="orchestration">
+        <h2>Orchestration Frameworks</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Framework</th>
+                <th>Approach</th>
+                <th>Key Feature</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>LangGraph</strong></td>
+                <td>Graph-based state machine</td>
+                <td>Cycles, branching, human-in-the-loop</td>
+              </tr>
+              <tr>
+                <td><strong>CrewAI</strong></td>
+                <td>Role-based multi-agent</td>
+                <td>Agents with defined roles and goals</td>
+              </tr>
+              <tr>
+                <td><strong>AutoGen</strong></td>
+                <td>Conversational agents</td>
+                <td>Agents communicate via messages</td>
+              </tr>
+              <tr>
+                <td><strong>Claude Agent SDK</strong></td>
+                <td>Code-first orchestration</td>
+                <td>Built-in tool use, sub-agents</td>
+              </tr>
+              <tr>
+                <td><strong>OpenAI Agents SDK</strong></td>
+                <td>Handoff-based routing</td>
+                <td>Agent-to-agent handoffs, guardrails</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="reliability">
+        <h2>Making Workflows Reliable</h2>
+        <ul>
+          <li><strong>Retries with backoff</strong> &mdash; Retry failed LLM calls or tool invocations</li>
+          <li><strong>Validation gates</strong> &mdash; Check outputs at each step before proceeding</li>
+          <li><strong>Fallback strategies</strong> &mdash; Use simpler approaches when complex ones fail</li>
+          <li><strong>Human-in-the-loop</strong> &mdash; Request human approval at critical decision points</li>
+          <li><strong>Observability</strong> &mdash; Log every step, tool call, and LLM response for debugging</li>
+          <li><strong>Timeouts &amp; budgets</strong> &mdash; Set limits on iterations, time, and cost</li>
+          <li><strong>Idempotency</strong> &mdash; Design steps to be safely re-runnable</li>
+        </ul>
+      </section>
+
+      <footer class="page-footer">
+        <a href="agentic-ai.html">&larr; Agentic AI</a>
+        <a href="agentic-design-patterns.html">Design Patterns &rarr;</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

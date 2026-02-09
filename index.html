@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI &amp; GenAI Knowledge Base</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+    <a href="index.html" class="nav-brand">
+      <span class="brand-icon">&#129302;</span> AI &amp; GenAI Knowledge Base
+    </a>
+    <button class="nav-toggle" aria-label="Toggle navigation">&#9776;</button>
+  </nav>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">Foundations</div>
+    <ul class="sidebar-nav">
+      <li><a href="index.html"><span class="nav-icon">&#127968;</span> Home &amp; Overview</a></li>
+      <li><a href="pages/transformers.html"><span class="nav-icon">&#9881;</span> Transformer Model</a></li>
+      <li><a href="pages/foundation-models.html"><span class="nav-icon">&#127959;</span> Foundation Models</a></li>
+      <li><a href="pages/llm.html"><span class="nav-icon">&#128172;</span> Large Language Models</a></li>
+      <li><a href="pages/generative-ai.html"><span class="nav-icon">&#127912;</span> Generative AI</a></li>
+    </ul>
+    <div class="sidebar-section">Agentic AI</div>
+    <ul class="sidebar-nav">
+      <li><a href="pages/agentic-ai.html"><span class="nav-icon">&#129302;</span> Agentic AI</a></li>
+      <li><a href="pages/agentic-workflows.html"><span class="nav-icon">&#128260;</span> Agentic Workflows</a></li>
+      <li><a href="pages/agentic-design-patterns.html"><span class="nav-icon">&#128208;</span> Design Patterns</a></li>
+    </ul>
+    <div class="sidebar-section">Practice</div>
+    <ul class="sidebar-nav">
+      <li><a href="pages/ai-sdlc.html"><span class="nav-icon">&#128187;</span> AI-Enabled SDLC</a></li>
+      <li><a href="pages/prompt-engineering.html"><span class="nav-icon">&#128221;</span> Prompt Engineering</a></li>
+      <li><a href="pages/tools-frameworks.html"><span class="nav-icon">&#128295;</span> Tools &amp; Frameworks</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <div class="page-header">
+        <h1>Artificial Intelligence &amp; Generative AI</h1>
+        <p class="subtitle">A comprehensive reference covering AI fundamentals, transformer architectures, large language models, agentic systems, and practical tools for modern software development.</p>
+      </div>
+
+      <!-- What is AI -->
+      <section id="what-is-ai">
+        <h2>What is Artificial Intelligence?</h2>
+        <p>Artificial Intelligence (AI) is the field of computer science focused on creating systems capable of performing tasks that typically require human intelligence. These tasks include understanding natural language, recognizing patterns, making decisions, and generating creative content.</p>
+
+        <div class="info-box">
+          <h4>Key Insight</h4>
+          <p>AI is not a single technology but a broad discipline encompassing machine learning, deep learning, natural language processing, computer vision, robotics, and more. Modern "AI" in everyday conversation often refers specifically to <strong>generative AI</strong> powered by large language models.</p>
+        </div>
+
+        <h3>The AI Landscape</h3>
+        <p>The field of AI can be organized into layers of increasing specificity:</p>
+
+        <div class="diagram">
+<pre>
+ +-------------------------------------------------------+
+ |              Artificial Intelligence (AI)              |
+ |  +--------------------------------------------------+ |
+ |  |             Machine Learning (ML)                 | |
+ |  |  +---------------------------------------------+ | |
+ |  |  |            Deep Learning (DL)                | | |
+ |  |  |  +----------------------------------------+ | | |
+ |  |  |  |       Foundation Models (FM)            | | | |
+ |  |  |  |  +-----------------------------------+ | | | |
+ |  |  |  |  |   Large Language Models (LLM)      | | | | |
+ |  |  |  |  |  +------------------------------+ | | | | |
+ |  |  |  |  |  |     Generative AI (GenAI)     | | | | | |
+ |  |  |  |  |  |  +--------------------------+ | | | | | |
+ |  |  |  |  |  |  |      Agentic AI          | | | | | | |
+ |  |  |  |  |  |  +--------------------------+ | | | | | |
+ |  |  |  |  |  +------------------------------+ | | | | |
+ |  |  |  |  +-----------------------------------+ | | | |
+ |  |  |  +----------------------------------------+ | | |
+ |  |  +---------------------------------------------+ | |
+ |  +--------------------------------------------------+ |
+ +-------------------------------------------------------+
+</pre>
+          <p class="diagram-caption">Figure: Nested relationship of AI sub-disciplines</p>
+        </div>
+      </section>
+
+      <!-- History Timeline -->
+      <section id="history">
+        <h2>Brief History of AI</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h4>1950 &mdash; The Turing Test</h4>
+            <p>Alan Turing proposes a test for machine intelligence in his paper "Computing Machinery and Intelligence."</p>
+          </div>
+          <div class="timeline-item">
+            <h4>1956 &mdash; Dartmouth Conference</h4>
+            <p>The term "Artificial Intelligence" is coined at a workshop at Dartmouth College, marking the official birth of AI as a field.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>1980s &mdash; Expert Systems</h4>
+            <p>Rule-based expert systems become commercially viable, marking the first major wave of AI in industry.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>1997 &mdash; Deep Blue</h4>
+            <p>IBM's Deep Blue defeats world chess champion Garry Kasparov, demonstrating AI's potential in strategic reasoning.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2012 &mdash; Deep Learning Revolution</h4>
+            <p>AlexNet wins the ImageNet competition by a wide margin, igniting the deep learning era.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2017 &mdash; Transformer Architecture</h4>
+            <p>Google publishes "Attention Is All You Need," introducing the transformer &mdash; the architecture behind modern LLMs.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2022&ndash;Present &mdash; Generative AI Boom</h4>
+            <p>ChatGPT, GPT-4, Claude, Gemini, and other large models bring generative AI into mainstream use, transforming industries worldwide.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Topic Cards -->
+      <section id="topics">
+        <h2>Explore Topics</h2>
+        <div class="card-grid">
+
+          <a href="pages/transformers.html" class="card-link">
+            <div class="card">
+              <div class="card-icon">&#9881;</div>
+              <h3>Transformer Model</h3>
+              <p>The architecture that powers modern AI &mdash; self-attention, encoder-decoder design, and why it replaced RNNs.</p>
+              <span class="card-arrow">Learn more &rarr;</span>
+            </div>
+          </a>
+
+          <a href="pages/foundation-models.html" class="card-link">
+            <div class="card">
+              <div class="card-icon">&#127959;</div>
+              <h3>Foundation Models</h3>
+              <p>Large-scale pre-trained models that serve as the base for a wide range of downstream tasks and applications.</p>
+              <span class="card-arrow">Learn more &rarr;</span>
+            </div>
+          </a>
+
+          <a href="pages/llm.html" class="card-link">
+            <div class="card">
+              <div class="card-icon">&#128172;</div>
+              <h3>Large Language Models</h3>
+              <p>How LLMs work, their training process, capabilities, limitations, and the key models shaping the field.</p>
+              <span class="card-arrow">Learn more &rarr;</span>
+            </div>
+          </a>
+
+          <a href="pages/generative-ai.html" class="card-link">
+            <div class="card">
+              <div class="card-icon">&#127912;</div>
+              <h3>Generative AI</h3>
+              <p>AI that creates &mdash; from text and images to code and music. Understand GANs, diffusion, and autoregressive generation.</p>
+              <span class="card-arrow">Learn more &rarr;</span>
+            </div>
+          </a>
+
+          <a href="pages/agentic-ai.html" class="card-link">
+            <div class="card">
+              <div class="card-icon">&#129302;</div>
+              <h3>Agentic AI</h3>
+              <p>Autonomous AI systems that plan, reason, use tools, and take actions to accomplish complex goals.</p>
+              <span class="card-arrow">Learn more &rarr;</span>
+            </div>
+          </a>
+
+          <a href="pages/agentic-workflows.html" class="card-link">
+            <div class="card">
+              <div class="card-icon">&#128260;</div>
+              <h3>Agentic Workflows</h3>
+              <p>How to orchestrate AI agents into end-to-end workflows with planning, execution, and feedback loops.</p>
+              <span class="card-arrow">Learn more &rarr;</span>
+            </div>
+          </a>
+
+          <a href="pages/agentic-design-patterns.html" class="card-link">
+            <div class="card">
+              <div class="card-icon">&#128208;</div>
+              <h3>Agentic Design Patterns</h3>
+              <p>Reflection, tool use, planning, and multi-agent collaboration &mdash; the key patterns for building AI agents.</p>
+              <span class="card-arrow">Learn more &rarr;</span>
+            </div>
+          </a>
+
+          <a href="pages/ai-sdlc.html" class="card-link">
+            <div class="card">
+              <div class="card-icon">&#128187;</div>
+              <h3>AI-Enabled SDLC</h3>
+              <p>How AI is transforming every phase of software development from requirements to deployment and monitoring.</p>
+              <span class="card-arrow">Learn more &rarr;</span>
+            </div>
+          </a>
+
+          <a href="pages/prompt-engineering.html" class="card-link">
+            <div class="card">
+              <div class="card-icon">&#128221;</div>
+              <h3>Prompt Engineering</h3>
+              <p>Techniques for crafting effective prompts: zero-shot, few-shot, chain-of-thought, and advanced strategies.</p>
+              <span class="card-arrow">Learn more &rarr;</span>
+            </div>
+          </a>
+
+          <a href="pages/tools-frameworks.html" class="card-link">
+            <div class="card">
+              <div class="card-icon">&#128295;</div>
+              <h3>Tools &amp; Frameworks</h3>
+              <p>LangChain, LlamaIndex, Hugging Face, vector databases, and the broader AI/ML tooling ecosystem.</p>
+              <span class="card-arrow">Learn more &rarr;</span>
+            </div>
+          </a>
+
+        </div>
+      </section>
+
+      <!-- Key Concepts Quick Reference -->
+      <section id="quick-ref">
+        <h2>Key Concepts Quick Reference</h2>
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Concept</th>
+                <th>What It Is</th>
+                <th>Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Machine Learning</strong></td>
+                <td>Systems that learn patterns from data without explicit programming</td>
+                <td>Spam filters, recommendation engines</td>
+              </tr>
+              <tr>
+                <td><strong>Deep Learning</strong></td>
+                <td>ML using neural networks with many layers</td>
+                <td>Image recognition, speech-to-text</td>
+              </tr>
+              <tr>
+                <td><strong>Foundation Model</strong></td>
+                <td>Large pre-trained model adaptable to many tasks</td>
+                <td>GPT-4, Claude, LLaMA</td>
+              </tr>
+              <tr>
+                <td><strong>LLM</strong></td>
+                <td>Foundation model specialized in language understanding and generation</td>
+                <td>Claude, GPT-4, Gemini</td>
+              </tr>
+              <tr>
+                <td><strong>Generative AI</strong></td>
+                <td>AI that creates new content (text, images, code, audio)</td>
+                <td>ChatGPT, DALL-E, Copilot</td>
+              </tr>
+              <tr>
+                <td><strong>Agentic AI</strong></td>
+                <td>AI that autonomously plans and executes multi-step tasks</td>
+                <td>Claude Code, AutoGPT, Devin</td>
+              </tr>
+              <tr>
+                <td><strong>RAG</strong></td>
+                <td>Retrieval-Augmented Generation &mdash; combining search with generation</td>
+                <td>Enterprise chatbots with knowledge bases</td>
+              </tr>
+              <tr>
+                <td><strong>Fine-tuning</strong></td>
+                <td>Adapting a pre-trained model to a specific task with additional training</td>
+                <td>Domain-specific code assistants</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <footer class="page-footer">
+        <span>AI &amp; GenAI Knowledge Base</span>
+        <a href="pages/transformers.html">Start Learning: Transformers &rarr;</a>
+      </footer>
+
+    </div>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
